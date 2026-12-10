@@ -8,6 +8,7 @@
 - **Alternatives rejected:** Deferring CI would leave the delivery gate unmet; runtime dependencies and bundling are unnecessary.
 - **Scope / affects:** CI, development checks, UNI-01, UNI-06, UNI-07, UNI-13, UNI-14.
 - **Versions:** TypeScript 5.9.3, ESLint 10.16.0, Node.js 24.12.0 CI container (pinned digest); transitive dependencies pinned by lockfile.
+- **Dependency assessment:** Both tools are development-only, maintained and available from npm; TypeScript is Apache-2.0 (about 23.6 MB unpacked), ESLint is MIT (about 3.0 MB unpacked). There were no existing equivalents. The lockfile records resolved packages and integrity hashes; `npm audit` found no vulnerabilities. Their size is accepted to provide the required static checks.
 - **Exception to a rule?** No.
 - **Decided by:** Builder with owner approval.
 
