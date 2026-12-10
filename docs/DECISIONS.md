@@ -2,6 +2,15 @@
 
 <!-- Committed. Newest at the top. One entry per decision. A settled decision is reopened only by the owner. -->
 
+## 2026-12-10 — Type-check Node.js delivery scripts
+- **Decision:** Add `@types/node` 24.12.0 as a pinned development dependency and strictly check the scanner and its tests alongside the CLI.
+- **Why:** TypeScript needs Node API declarations to check these JavaScript files; Node and the existing dependencies do not provide them.
+- **Alternatives rejected:** Handwritten declarations duplicate the Node API and are harder to maintain.
+- **Scope / affects:** Development checks and UNI-01, UNI-06, UNI-14; no runtime dependency.
+- **Dependency assessment:** The maintained DefinitelyTyped declarations are MIT licensed and approximately 2.5 MB unpacked. The lockfile pins their integrity and transitive dependency; npm audit reports no vulnerabilities.
+- **Exception to a rule?** No.
+- **Decided by:** Builder, addressing review round 1.
+
 ## 2026-12-10 — Delivery checks for milestone 1
 - **Decision:** Add GitHub Actions CI and development-only TypeScript and ESLint tooling to PR 1; reserve the CLI invocation check for milestone 2. The JavaScript file is the production artifact, so the build check validates its syntax without generating a bundle.
 - **Why:** The owner approved minimal delivery checks in PR 1 while retaining the three milestones. Node alone does not provide strict static type checking or linting. The test exercises the secret scanner, not the CLI invocation.

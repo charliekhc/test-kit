@@ -5,6 +5,7 @@ const terms = ['SEC' + 'RET', 'TO' + 'KEN', 'PASS' + 'WORD', 'PRIVATE' + ' KEY',
 const pattern = new RegExp(terms.join('|'));
 const documentedCommand = 'rg -n "' + terms.join('|') + '" .';
 
+/** @param {string} path @param {string} contents */
 function matches(path, contents) {
   return contents.split('\n').flatMap((line, index) =>
     pattern.test(line) && !(path === 'agents/PROJECT.md' && line === documentedCommand)
