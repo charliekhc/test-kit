@@ -1,0 +1,23 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    container: node:24.12.0-bookworm@sha256:d318ba50c09fe519ec81396723ef353d5eed7b5be0f1c46779b4cbaf4f70cbd9
+    steps:
+      - name: Fetch this repository
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git init .
+          git remote add origin https://github.com/charliekhc/test-kit.git
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run audit
+      - run: npm run secret-scan

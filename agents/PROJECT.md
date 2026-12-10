@@ -90,11 +90,14 @@ Leave a command out if the project doesn't have it yet; the scaffold milestone f
 
 ```bash
 # install
-pending scaffold
+npm ci
 # fast checks (run before every push)
-pending scaffold
-pending scaffold
-pending scaffold
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run audit
+npm run secret-scan
 # database: start, migrate, run isolation tests
 none
 none
