@@ -9,6 +9,7 @@ jobs:
     steps:
       - name: Fetch this repository
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git init .
           git remote add origin https://github.com/charliekhc/test-kit.git
           git fetch --depth=1 origin "$GITHUB_SHA"
