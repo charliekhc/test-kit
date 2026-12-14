@@ -2,6 +2,12 @@
 
 <!-- Committed. Newest at the top. One entry per decision. A settled decision is reopened only by the owner. -->
 
+## 2026-12-15 — Confirm the setup owner and active spec
+- **Decision:** Use the owner name recorded in `agents/PROJECT.md` and take `docs/specs/2026-12-10-hello-cli-design.md` as the active product spec.
+- **Why:** The owner confirmed both setup values. The reviewed spec hash matches the current file.
+- **Scope / affects:** `agents/PROJECT.md` §§1–2.
+- **Decided by:** Owner.
+
 ## 2026-12-10 — Type-check Node.js delivery scripts
 - **Decision:** Add `@types/node` 24.12.0 as a pinned development dependency and strictly check the scanner and its tests alongside the CLI.
 - **Why:** TypeScript needs Node API declarations to check these JavaScript files; Node and the existing dependencies do not provide them.

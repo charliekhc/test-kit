@@ -62,7 +62,13 @@ one line and start:
 
 > `Model: <model>. Picked up from handoff — continuing <PR/branch>, next step: <X>.`
 
-If anything diverges — including new or changed uncommitted files — don't start. The handoff records where
+**Expected divergence after a merge.** If the handoff's PR is **proved merged** on the git host (state merged,
+merge commit known), and the checkout is the default branch at or after that merge commit, with a clean
+`git status` and no listed file changed, the divergence is only the merge. Don't ask the owner. Run the
+log gate (`merged <number>` for every unlogged merged PR), then continue with the next milestone and say
+so in your one-line ack. If the host can't be reached, the merge isn't proved: treat it as a divergence.
+
+If anything else diverges — including new or changed uncommitted files — don't start. The handoff records where
 the last session *stopped*, which isn't always where the work *stands*. Inspect the actual files and
 rebuild what you can from them, git, the PR, the decisions log and review files. Then state back: what's built vs not, what's verified vs only claimed, open ASK items, blockers,
 anything unrecoverable (mark it unknown), and your intended next step. Wait for the owner to confirm.
