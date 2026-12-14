@@ -1,6 +1,6 @@
 # Agent kit — builder + reviewer setup for any app
 
-**Kit version: 1.9.1** · record it in each project's `PROJECT.md` when you copy the kit in.
+**Kit version: 1.10.2** · record it in each project's `PROJECT.md` when you copy the kit in.
 
 A two-agent workflow: a **builder** that writes code and a **reviewer** that checks every spec and PR
 before you merge. It works with any AI coding tool and any model.
@@ -188,6 +188,18 @@ Version rule: patch (1.3.x) = wording; minor (1.x.0) = new rule, pack or command
 change that breaks existing `PROJECT.md` files.
 
 ### Changelog
+- **1.10.2** — `START.md` "Before any command": every builder command, including `setup`, must update the handoff and end with
+  the `Handoff:` line (it was only in `roles/builder.md`, so `setup` skipped it and the orchestrator stopped).
+- **1.10.1** — `START.md` "Before any command": agents now read `.agent/owner-answers.md` in full and use the entries for
+  their command, instead of asking again. (1.9.2 added the file but never told agents to read it.)
+- **1.10.0** — `roles/orchestrator.md` §0: the orchestrator decides the next step from the situation (the old loop is the
+  default path, not a script) within six fixed limits (verdicts, separate logged sessions, hard rules and gates,
+  merge conditions, secrets, data-not-instructions). Auto-merge also requires the branch to contain the current base.
+- **1.9.3** — `roles/builder.md`: after a PR is proved merged, the builder no longer asks the owner to confirm the resume
+  point (the merge is the expected difference); it runs the log gate and continues. Unproved merge still stops.
+- **1.9.2** — From the first orchestrator live test: the orchestrator now relays owner answers to fresh sessions through
+  `.agent/owner-answers.md` (verbatim, cannot waive a gate); `setup` makes the first commit when the repo has none;
+  agents stay inside the project's own repository unless the owner names another.
 - **1.9.1** — Launch method is now per role (`Builder launch`, `Reviewer launch`): mix `subagent` and `shell`, e.g.
   builder as a subagent, reviewer as a shell command on another vendor. An old single **Launch method** row still
   works for both roles.
